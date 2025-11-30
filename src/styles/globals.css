@@ -1,0 +1,278 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+@layer base {
+  /* Premium Vape Shop Base Styles */
+  body {
+    @apply bg-background text-white font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline font-bold text-primary;
+  }
+
+  h1 {
+    @apply text-4xl lg:text-5xl xl:text-6xl;
+  }
+
+  h2 {
+    @apply text-3xl lg:text-4xl xl:text-5xl;
+  }
+
+  h3 {
+    @apply text-2xl lg:text-3xl xl:text-4xl;
+  }
+
+  h4 {
+    @apply text-xl lg:text-2xl xl:text-3xl;
+  }
+
+  p {
+    @apply text-secondary font-body leading-relaxed;
+  }
+
+  a {
+    @apply text-accent hover:text-accent-400 transition-colors duration-200;
+  }
+}
+
+@layer utilities {
+  /* Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+  }
+
+  /* Auto-scroll animation for carousel - pause on hover */
+  .carousel-container:hover .animate-scroll {
+    animation-play-state: paused;
+  }
+
+  /* Loading bar animation */
+  @keyframes loading-slide {
+    0% {
+      left: -30%;
+    }
+    100% {
+      left: 100%;
+    }
+  }
+
+  /* Product fade-in animation */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Touch optimization for mobile */
+  .touch-manipulation {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input:focus ~ label,
+  input:not(:placeholder-shown) ~ label {
+    @apply -translate-y-2 text-xsmall-regular;
+  }
+
+  input:focus ~ label {
+    @apply left-0;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus,
+  select:-webkit-autofill,
+  select:-webkit-autofill:hover,
+  select:-webkit-autofill:focus {
+    border: 1px solid #212121;
+    -webkit-text-fill-color: #212121;
+    -webkit-box-shadow: 0 0 0px 1000px #fff inset;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  input[type="search"]::-webkit-search-decoration,
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-results-button,
+  input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+  }
+}
+
+@layer components {
+  .content-container {
+    @apply max-w-[1440px] w-full mx-auto px-6;
+  }
+
+  /* Premium Vape Shop Theme Components */
+  .vape-btn-primary {
+    @apply bg-accent text-white font-semibold px-6 py-3 rounded-lg 
+           transition-all duration-300 ease-out
+           hover:bg-accent-600 hover:scale-105 hover:shadow-lg
+           focus:outline-none focus:ring-2 focus:ring-accent-300;
+  }
+
+  .vape-btn-secondary {
+    @apply bg-transparent border-2 border-primary text-primary font-semibold px-6 py-3 rounded-lg 
+           transition-all duration-300 ease-out
+           hover:bg-primary hover:text-background hover:scale-105 hover:shadow-lg
+           focus:outline-none focus:ring-2 focus:ring-primary-300;
+  }
+
+  .vape-card {
+    @apply bg-background-card border border-primary/20 rounded-lg p-6 
+           transition-all duration-300 ease-out
+           hover:border-primary/40 hover:scale-105 hover:shadow-xl
+           hover:shadow-primary/10;
+  }
+
+  .vape-heading {
+    @apply font-headline font-bold text-primary leading-tight;
+  }
+
+  .vape-text {
+    @apply font-body text-secondary leading-relaxed;
+  }
+
+  .vape-input {
+    @apply bg-background-light border border-secondary/30 rounded-lg px-4 py-3 
+           text-white placeholder-secondary focus:border-primary focus:ring-1 
+           focus:ring-primary transition-all duration-200;
+  }
+
+  .contrast-btn {
+    @apply px-4 py-2 border border-primary rounded-full 
+           hover:bg-primary hover:text-background 
+           transition-colors duration-200 ease-in;
+  }
+
+  /* Glassmorphism Utilities */
+  .glass-effect {
+    @apply backdrop-blur-md bg-background-card/30 border border-primary/20;
+  }
+
+  .glass-strong {
+    @apply backdrop-blur-xl bg-background-card/60 border border-primary/30;
+  }
+
+  .premium-glow {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3), 
+                0 0 40px rgba(212, 175, 55, 0.1),
+                inset 0 0 20px rgba(212, 175, 55, 0.05);
+  }
+
+  .coral-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .coral-shimmer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 107, 107, 0.4),
+      transparent
+    );
+    transition: left 0.5s ease;
+  }
+
+  .coral-shimmer:hover::before {
+    left: 100%;
+  }
+
+  .text-xsmall-regular {
+    @apply text-[10px] leading-4 font-normal;
+  }
+
+  .text-small-regular {
+    @apply text-xs leading-5 font-normal;
+  }
+
+  .text-small-semi {
+    @apply text-xs leading-5 font-semibold;
+  }
+
+  .text-base-regular {
+    @apply text-sm leading-6 font-normal;
+  }
+
+  .text-base-semi {
+    @apply text-sm leading-6 font-semibold;
+  }
+
+  .text-large-regular {
+    @apply text-base leading-6 font-normal;
+  }
+
+  .text-large-semi {
+    @apply text-base leading-6 font-semibold;
+  }
+
+  .text-xl-regular {
+    @apply text-2xl leading-[36px] font-normal;
+  }
+
+  .text-xl-semi {
+    @apply text-2xl leading-[36px] font-semibold;
+  }
+
+  .text-2xl-regular {
+    @apply text-[30px] leading-[48px] font-normal;
+  }
+
+  .text-2xl-semi {
+    @apply text-[30px] leading-[48px] font-semibold;
+  }
+
+  .text-3xl-regular {
+    @apply text-[32px] leading-[44px] font-normal;
+  }
+
+  .text-3xl-semi {
+    @apply text-[32px] leading-[44px] font-semibold;
+  }
+
+  /* Override any MedusaJS table hover styles */
+  [data-testid="product-row"]:hover {
+    background-color: #2A2A2A !important;
+  }
+
+  /* Ensure table rows never have white background */
+  .medusa-table-row:hover,
+  [role="row"]:hover {
+    background-color: #2A2A2A !important;
+  }
+}

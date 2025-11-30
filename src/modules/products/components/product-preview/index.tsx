@@ -1,0 +1,51 @@
+import { Text } from "@medusajs/ui"
+import { listProducts } from "@lib/data/products"
+import { getProductPrice } from "@lib/util/get-product-price"
+import { HttpTypes } from "@medusajs/types"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import Thumbnail from "../thumbnail"
+import PreviewPrice from "./price"
+
+export default async function ProductPreview({
+  product,
+  isFeatured,
+  region,
+}: {
+  product: HttpTypes.StoreProduct
+  isFeatured?: boolean
+  region: HttpTypes.StoreRegion
+}) {
+  // const pricedProduct = await listProducts({
+  //   regionId: region.id,
+  //   queryParams: { id: [product.id!] },
+  // }).then(({ response }) => response.products[0])
+
+  // if (!pricedProduct) {
+  //   return null
+  // }
+
+  const { cheapestPrice } = getProductPrice({
+    product,
+  })
+
+  return (
+    <LocalizedClientLink href={`/products/${product.handle}`} className="group">
+      <div data-testid="product-wrapper" className="bg-background-card border border-primary/20 rounded-lg p-3 hover:border-primary/40 transition-all duration-200 hover:shadow-lg">
+        <Thumbnail
+          thumbnail={product.thumbnail}
+          images={product.images}
+          size="full"
+          isFeatured={isFeatured}
+        />
+        <div className="flex flex-col mt-3 gap-1">
+          <Text className="text-sm text-white font-body font-medium line-clamp-2 group-hover:text-primary transition-colors" data-testid="product-title">
+            {product.title}
+          </Text>
+          <div className="flex items-center gap-x-2">
+            {cheapestPrice && <PreviewPrice price={cheapestPrice} />}
+          </div>
+        </div>
+      </div>
+    </LocalizedClientLink>
+  )
+}
